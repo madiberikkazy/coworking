@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111c2c">
+  <meta name="description" content="Коуоркинг бөлмелерін картадан таңдап, Telegram арқылы броньдаңыз.">
+  <title>Кеңістік · Бөлме брондау</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Кеңістік басты беті"><span class="brand-mark">⌗</span><span>КЕҢІСТІК<span class="brand-dot">.</span></span></a>
+      <span class="topbar-right"><span class="live-dot"></span> Алматы уақыты · UTC+5</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div><p class="eyebrow">КОВОРКИНГ · БРОНДАУ</p><h1>Орынды картадан<br><em>таңдаңыз.</em></h1><p class="intro-copy">Қабатты қараңыз, бос бөлмелерді белгілеңіз және өтінім жіберіңіз. Админ мақұлдаған соң бронь күшіне енеді.</p></div>
+        <div class="steps"><div><b>01</b><span>Күн мен уақыт</span></div><div><b>02</b><span>Бөлмелер</span></div><div><b>03</b><span>Админ растауы</span></div></div>
+      </section>
+
+      <div id="notice" class="notice hidden" role="status"></div>
+      <section class="booking-grid">
+        <div class="maps-column">
+          <div class="section-head"><div><p class="eyebrow">ҒИМАРАТ ЖОСПАРЫ</p><h2>Бөлмелер картасы</h2></div><div class="legend"><span><i class="legend-free"></i> Бос</span><span><i class="legend-picked"></i> Таңдалды</span><span><i class="legend-busy"></i> Броньдалған</span></div></div>
+          <div class="map-grid">
+            <article class="floor-card"><div class="floor-card-head"><div><span class="floor-num">01</span><span><b>Бірінші қабат</b><small>3 бөлме</small></span></div><span class="floor-side">I ҚАБАТ</span></div>
+              <svg viewBox="0 0 700 520" class="floor-plan" role="group" aria-label="Бірінші қабат жоспары: 1, 2, 3 бөлмелер таңдалады">
+                <defs><pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e8e4d9" stroke-width="1"/></pattern><pattern id="stripe1" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)"><rect width="8" height="8" fill="#253044"/><path d="M0 0V8" stroke="#6b7583" stroke-width="2"/></pattern></defs>
+                <rect x="12" y="12" width="676" height="496" rx="18" fill="url(#grid1)"/>
+                <path d="M48 48H616V265H655V478H350V438H277V478H48Z" class="wall-outline"/>
+                <path d="M302 48V187M302 231V355M302 406V438M302 187H382M426 187H492M492 48V187M492 187V238M492 284V326H545M580 326H655M350 438V318M350 318H405M448 318H492" class="wall-inside"/>
+                <path d="M492 48H616V122H492Z" fill="url(#stripe1)" class="nonselect"/><text x="555" y="94" class="minor-label">WC</text>
+                <path d="M555 135H616V251H555Z" class="utility nonselect"/><text x="585" y="189" class="minor-label dark">АС ҮЙ</text>
+                <rect x="493" y="254" width="59" height="72" rx="2" fill="#253044" class="nonselect"/><text x="522" y="294" class="wc-label">WC</text>
+                <path d="M318 360H435V427H318Z" class="hall nonselect"/><text x="377" y="399" class="hall-label">КІРЕБЕРІС</text>
+                <path data-room="1" class="room" tabindex="0" role="button" aria-label="1 бөлме" d="M49 49H301V437H276V477H49Z"/><path data-room="3" class="room" tabindex="0" role="button" aria-label="3 бөлме" d="M303 49H491V186H303Z"/><path data-room="2" class="room" tabindex="0" role="button" aria-label="2 бөлме" d="M493 327H654V477H351V439H493Z"/>
+                <g class="room-label nonselect" transform="translate(174 276)"><circle r="27"/><text y="8">1</text></g><g class="room-label nonselect" transform="translate(398 117)"><circle r="27"/><text y="8">3</text></g><g class="room-label nonselect" transform="translate(523 405)"><circle r="27"/><text y="8">2</text></g>
+                <path d="M382 187v24m44-24v24M302 355h20m-20 51h20M492 238h21m-21 46h21M405 318v20m43-20v20" class="door nonselect"/>
+              </svg>
+            </article>
+            <article class="floor-card"><div class="floor-card-head"><div><span class="floor-num">02</span><span><b>Екінші қабат</b><small>1 бөлме</small></span></div><span class="floor-side">II ҚАБАТ</span></div>
+              <svg viewBox="0 0 700 520" class="floor-plan" role="group" aria-label="Екінші қабат жоспары: 4 бөлме таңдалады">
+                <defs><pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e8e4d9" stroke-width="1"/></pattern><pattern id="stripe2" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)"><rect width="8" height="8" fill="#253044"/><path d="M0 0V8" stroke="#6b7583" stroke-width="2"/></pattern></defs>
+                <rect x="12" y="12" width="676" height="496" rx="18" fill="url(#grid2)"/>
+                <path d="M110 70H592V430H230V235H110Z" class="wall-outline"/>
+                <path d="M230 70V170M230 211V235M230 235H277M230 70H592V145H230" fill="none" class="wall-inside"/>
+                <path d="M231 71H591V145H231Z" fill="url(#stripe2)" class="nonselect"/><text x="410" y="116" class="minor-label">WC</text>
+                <path data-room="4" class="room" tabindex="0" role="button" aria-label="4 бөлме" d="M231 146H591V429H231V236H278V216H231Z"/>
+                <g class="room-label nonselect" transform="translate(413 297)"><circle r="27"/><text y="8">4</text></g>
+                <path d="M230 170h22m-22 41h22" class="door nonselect"/>
+                <text x="130" y="194" class="hall-label">КІРЕБЕРІС</text>
+              </svg>
+            </article>
+          </div>
+          <p class="map-note"><span>✦</span> Картада тек нөмірленген бөлмелерді таңдауға болады. Бір өтінімге бірнеше бөлме қосыңыз.</p>
+        </div>
+
+        <aside class="form-card"><div class="form-top"><span class="form-kicker">ЖАҢА ӨТІНІМ</span><span class="form-symbol">↗</span></div><h2>Бронь жасау</h2><p>Уақытты таңдағаннан кейін картадағы бөлмелерді басыңыз.</p>
+          <form id="booking-form">
+            <label for="day">Күні</label><input id="day" name="day" type="date" required>
+            <div class="time-row"><div><label for="start">Басталуы</label><input id="start" name="start" type="time" value="09:00" required></div><div><label for="end">Аяқталуы</label><input id="end" name="end" type="time" value="10:00" required></div></div>
+            <label>Таңдалған бөлмелер</label><div id="chosen" class="chosen"><span class="placeholder">Картадан бөлме таңдаңыз</span></div>
+            <label for="name">Есіміңіз</label><input id="name" name="name" type="text" minlength="2" maxlength="80" placeholder="Аты-жөніңіз" autocomplete="name" required>
+            <label for="comment">Түсініктеме</label><textarea id="comment" name="comment" minlength="2" maxlength="500" rows="3" placeholder="Бронь мақсатын немесе қосымша ақпаратты жазыңыз" required></textarea>
+            <button type="submit" id="submit" class="submit">Админге сұрау жіберу <span>→</span></button>
+          </form><div class="form-foot"><span>ⓘ</span><span>Бронь админ мақұлдағаннан кейін ғана расталады. Нәтижесі Telegram-ға келеді.</span></div>
+        </aside>
+      </section>
+
+      <section id="my-section" class="history hidden"><div class="section-head"><div><p class="eyebrow">ЖЕКЕ КАБИНЕТ</p><h2>Менің броньдарым</h2></div></div><div id="my-list" class="list"></div></section>
+      <section id="admin-section" class="admin-section hidden"><div class="section-head"><div><p class="eyebrow">ӘКІМШІЛІК</p><h2>Админ панелі</h2></div></div><div class="admin-grid"><div><h3>Мақұлдауды күтуде</h3><div id="pending-list" class="list"></div><h3>Расталған броньдар</h3><div id="approved-list" class="list"></div></div><div class="transfer-card"><span class="form-kicker">ӨКІЛЕТТІК</span><h3>Админді ауыстыру</h3><p>Жаңа админ ботты кемінде бір рет ашуы керек. Ауыстырғаннан кейін сіздің админ құқығыңыз тоқтайды.</p><form id="transfer-form"><label for="target">Telegram @username немесе ID</label><input id="target" required placeholder="@username"><button type="submit">Құқықты беру →</button></form></div></div></section>
+    </main>
+    <footer><span>КЕҢІСТІК.</span><span>Карта · Уақыт · Бір реттік өтінім</span></footer>
+  </div>
+</body>
+</html>
