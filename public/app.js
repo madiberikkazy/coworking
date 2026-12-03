@@ -36,12 +36,12 @@ function renderRooms() {
     node.setAttribute('aria-pressed', String(selected.has(n)));
     node.setAttribute('aria-label', `${n} бөлме${busy.has(n) ? ' — броньдалған' : selected.has(n) ? ' — таңдалды' : ' — бос'}`);
   });
-  document.querySelectorAll('.room-label').forEach((node, index) => {
-    const n = [1, 3, 2, 4][index];
+  document.querySelectorAll('.room-label').forEach(node => {
+    const n = Number(node.dataset.room);
     node.classList.toggle('busy', busy.has(n)); node.classList.toggle('selected', selected.has(n));
   });
   const chosen = $('chosen'); chosen.replaceChildren();
-  if (!selected.size) { const span = document.createElement('span'); span.className = 'placeholder'; span.textContent = 'Картадан бөлме таңдаңыз'; chosen.append(span); }
+  if (!selected.size) { const span = document.createElement('span'); span.className = 'placeholder'; span.textContent = 'Бөлмені басыңыз'; chosen.append(span); }
   for (const n of [...selected].sort()) { const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = `${n} бөлме`; chosen.append(chip); }
 }
 
@@ -125,7 +125,6 @@ async function init() {
   if (local.time >= '09:00') { const d = new Date(`${local.day}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); $('day').value = d.toISOString().slice(0, 10); }
   else $('day').value = local.day;
   for (const node of document.querySelectorAll('.room')) {
-    node.parentNode.insertBefore(node, node.parentNode.querySelector('.wall-outline'));
     node.addEventListener('click', () => toggleRoom(Number(node.dataset.room)));
     node.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleRoom(Number(node.dataset.room)); } });
   }
@@ -150,7 +149,7 @@ async function init() {
     catch (error) { notice(error.message, true); }
   });
   try { config = await api('/api/config'); } catch {}
-  if (!initData) notice(config.botUsername ? `Сайтты @${config.botUsername} Telegram боты арқылы ашып броньдаңыз.` : 'Сайтты Telegram ботының ішінен ашып броньдаңыз.');
+  if (!initData) notice(config.botUsername ? `Брондау үшін @${config.botUsername} ботын ашыңыз.` : 'Брондау үшін Telegram ботын ашыңыз.');
   await refreshAvailability();
   await loadMe();
   setInterval(() => { refreshAvailability(); if (myData?.isAdmin) loadAdmin().catch(() => {}); }, 30000);
